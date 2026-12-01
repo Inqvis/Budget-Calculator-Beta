@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Minimalist architectural paper container -->
+  <rect x="2" y="2" width="60" height="60" rx="8" fill="#f7f7f5" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="7.25" stroke="#141414" stroke-width="1.5" />
+
+  <!-- Savings coin -->
+  <circle cx="32" cy="20" r="8.5" fill="#f2f2ef" stroke="#141414" stroke-width="2.2" />
+  <path d="M32 23.2V16.8M29.2 19.6L32 16.8L34.8 19.6" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Minimalist wallet body -->
+  <rect x="14" y="23" width="35" height="25.5" rx="3" fill="#f7f7f5" stroke="#141414" stroke-width="2.4" />
+
+  <!-- Top fold hairline -->
+  <path d="M14.5 28.5H48.5" stroke="#141414" stroke-width="1.4" stroke-opacity="0.3" />
+
+  <!-- Wallet clasp -->
+  <rect x="37.5" y="31.5" width="13" height="9" rx="2" fill="#141414" />
+  <circle cx="42" cy="36" r="1.6" fill="#f7f7f5" />
+</svg>
