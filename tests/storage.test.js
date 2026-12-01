@@ -22,7 +22,14 @@ function createMockStorage(initial = {}) {
 }
 
 globalThis.localStorage = createMockStorage();
-const { STORAGE_KEY, loadBudget, saveBudget } = require("../js/storage.js");
+const {
+  STORAGE_KEY,
+  TERMS_STORAGE_KEY,
+  loadBudget,
+  saveBudget,
+  hasAcceptedTerms,
+  saveAcceptedTerms,
+} = require("../js/storage.js");
 
 test("loadBudget con localStorage vacío retorna listas vacías", () => {
   globalThis.localStorage = createMockStorage();
@@ -83,4 +90,31 @@ test("saveBudget retorna true al guardar y false cuando localStorage.setItem fal
     },
   };
   assert.equal(saveBudget(data), false);
+});
+
+test("hasAcceptedTerms y saveAcceptedTerms persisten la aceptación y manejan errores", () => {
+  const mock = createMockStorage();
+  globalThis.localStorage = mock;
+
+  assert.equal(hasAcceptedTerms(), false);
+  assert.equal(saveAcceptedTerms(true), true);
+  assert.equal(mock.getItem(TERMS_STORAGE_KEY), "1");
+  assert.equal(hasAcceptedTerms(), true);
+
+  assert.equal(saveAcceptedTerms(false), true);
+  assert.equal(mock.getItem(TERMS_STORAGE_KEY), null);
+  assert.equal(hasAcceptedTerms(), false);
+
+  globalThis.localStorage = {
+    getItem() {
+      throw new Error("Blocked");
+    },
+    setItem() {
+      const err = new Error("Quota exceeded");
+      err.name = "QuotaExceededError";
+      throw err;
+    },
+  };
+  assert.equal(hasAcceptedTerms(), false);
+  assert.equal(saveAcceptedTerms(true), false);
 });
