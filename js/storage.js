@@ -2,6 +2,7 @@
   "use strict";
 
   var STORAGE_KEY = "budget_calculator_data_v1";
+  var TERMS_STORAGE_KEY = "budget_calculator_terms_v1";
 
   function emptyState() {
     return { ingresos: [], gastos: [] };
@@ -59,10 +60,37 @@
     }
   }
 
+  function hasAcceptedTerms() {
+    try {
+      return root.localStorage.getItem(TERMS_STORAGE_KEY) === "1";
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function saveAcceptedTerms(accepted) {
+    try {
+      if (accepted) {
+        root.localStorage.setItem(TERMS_STORAGE_KEY, "1");
+      } else {
+        root.localStorage.removeItem(TERMS_STORAGE_KEY);
+      }
+      return true;
+    } catch (err) {
+      if (typeof console !== "undefined" && console.warn) {
+        console.warn("No se pudo guardar la aceptación de términos en localStorage:", err);
+      }
+      return false;
+    }
+  }
+
   var api = {
     STORAGE_KEY: STORAGE_KEY,
+    TERMS_STORAGE_KEY: TERMS_STORAGE_KEY,
     loadBudget: loadBudget,
     saveBudget: saveBudget,
+    hasAcceptedTerms: hasAcceptedTerms,
+    saveAcceptedTerms: saveAcceptedTerms,
   };
 
   if (typeof module !== "undefined" && module.exports) {

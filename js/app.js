@@ -6,13 +6,21 @@
   var store = window.BudgetStorage;
 
   var state = store.loadBudget();
+  var termsAccepted = store.hasAcceptedTerms();
 
   var els = {
     appMain: document.getElementById("app-main"),
     btnStart: document.getElementById("btn-start"),
     stepPanels: document.querySelectorAll(".step-panel"),
+    step0Heading: document.getElementById("step0-heading"),
     step1Heading: document.getElementById("step1-heading"),
     step4Heading: document.getElementById("step4-summary-heading"),
+
+    termsForm: document.getElementById("terms-form"),
+    termsAccept: document.getElementById("terms-accept"),
+    termsCheckField: document.getElementById("terms-check-field"),
+    termsAcceptErr: document.getElementById("terms-accept-error"),
+    btnAcceptTerms: document.getElementById("btn-accept-terms"),
 
     incomeForm: document.getElementById("income-form"),
     incomeDesc: document.getElementById("income-desc"),
@@ -175,7 +183,8 @@
 
   function focusStepTarget(target, options) {
     if (options && options.skipFocus) return;
-    if (target === "1" && els.step1Heading) els.step1Heading.focus({ preventScroll: true });
+    if (target === "0" && els.step0Heading) els.step0Heading.focus({ preventScroll: true });
+    else if (target === "1" && els.step1Heading) els.step1Heading.focus({ preventScroll: true });
     else if (target === "2") els.incomeDesc.focus({ preventScroll: true });
     else if (target === "3") els.expenseDesc.focus({ preventScroll: true });
     else if (target === "4" && els.step4Heading) els.step4Heading.focus({ preventScroll: true });
@@ -193,10 +202,14 @@
   }
 
   function setStep(step, options) {
-    var target = String(step);
-    var targetNum = Number(target);
+    var targetNum = Number(step);
+    if (!Number.isFinite(targetNum)) return;
+    if (!termsAccepted && targetNum > 0) {
+      targetNum = 0;
+    }
+    var target = String(targetNum);
     var targetPanel = findStepPanel(target);
-    if (!targetPanel || !Number.isFinite(targetNum)) return;
+    if (!targetPanel) return;
 
     if (pendingStep === targetNum) return;
     if (pendingStep === null && currentStep === targetNum) return;
@@ -630,6 +643,44 @@
     updateAndRender();
   }
 
+  function syncTermsAcceptButton() {
+    if (!els.btnAcceptTerms || !els.termsAccept) return;
+    els.btnAcceptTerms.setAttribute("aria-disabled", els.termsAccept.checked ? "false" : "true");
+  }
+
+  if (els.termsAccept) {
+    els.termsAccept.checked = termsAccepted;
+    syncTermsAcceptButton();
+    els.termsAccept.addEventListener("change", function () {
+      syncTermsAcceptButton();
+      if (els.termsAccept.checked) {
+        showError(els.termsAcceptErr, els.termsAccept, "");
+        clearShake(els.termsCheckField);
+      }
+    });
+  }
+
+  if (els.termsForm) {
+    els.termsForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!els.termsAccept || !els.termsAccept.checked) {
+        showError(
+          els.termsAcceptErr,
+          els.termsAccept,
+          "Debes aceptar los Términos y Condiciones para continuar."
+        );
+        triggerShake(els.termsCheckField);
+        if (els.termsAccept) els.termsAccept.focus();
+        return;
+      }
+      showError(els.termsAcceptErr, els.termsAccept, "");
+      clearShake(els.termsCheckField);
+      termsAccepted = true;
+      store.saveAcceptedTerms(true);
+      setStep(1);
+    });
+  }
+
   els.btnStart.addEventListener("click", function () {
     setStep(2);
   });
@@ -656,6 +707,16 @@
   window.addEventListener("beforeprint", updatePrintDate);
 
   window.addEventListener("storage", function (event) {
+    if (event.key === store.TERMS_STORAGE_KEY || event.key === null) {
+      termsAccepted = store.hasAcceptedTerms();
+      if (els.termsAccept) {
+        els.termsAccept.checked = termsAccepted;
+        syncTermsAcceptButton();
+      }
+      if (!termsAccepted && currentStep > 0) {
+        setStep(0, { immediate: true });
+      }
+    }
     if (event.key !== store.STORAGE_KEY && event.key !== null) return;
     state = store.loadBudget();
     render();
@@ -666,7 +727,7 @@
     window.BudgetPDF.download(state, calc.calculateBudget(state.ingresos, state.gastos));
   });
 
-  setStep(1, { skipFocus: true });
+  setStep(termsAccepted ? 1 : 0, { skipFocus: true });
   updatePrintDate();
   render();
 })();

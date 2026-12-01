@@ -5,10 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Budget Calculator — Presupuesto Mensual CLP</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
       referrerpolicy="no-referrer"
     />
@@ -47,7 +50,160 @@
     </section>
 
     <main class="container main-content" id="app-main">
-      <section class="step-panel" data-step="1" aria-label="Inicio">
+      <section class="step-panel no-print" data-step="0" aria-label="Términos y Condiciones">
+        <article class="card step-card terms-card">
+          <header class="terms-card-header">
+            <h2 id="step0-heading" tabindex="-1">Términos y Condiciones</h2>
+            <p class="terms-card-meta">
+              Última actualización: <time datetime="2026-11-20">20 de noviembre de 2026</time> ·
+              Revisa las condiciones de uso antes de comenzar.
+            </p>
+          </header>
+
+          <div class="terms-scroll" tabindex="0" role="region" aria-labelledby="step0-heading">
+            <section>
+              <h3>1. Aceptación e identificación</h3>
+              <p>
+                Estos términos regulan el acceso y uso de <strong>Budget Calculator</strong>, puesto a
+                disposición por <strong>Santiago Salcedo</strong>, con domicilio en
+                <strong>Chile</strong>.
+              </p>
+              <p>
+                Al utilizar la aplicación aceptas estos términos y tomas conocimiento de la
+                <a href="privacy.html">Política de Privacidad</a>.
+              </p>
+            </section>
+
+            <section>
+              <h3>2. Descripción de la herramienta</h3>
+              <p>
+                Budget Calculator es una herramienta web gratuita, sin registro ni creación de cuentas,
+                diseñada para organizar presupuestos mensuales en Pesos Chilenos (CLP). Permite
+                registrar ingresos, clasificar gastos como fijos o variables, marcar gastos hormiga,
+                revisar el balance proyectado y la capacidad estimada de ahorro, y descargar un
+                resumen en formato PDF.
+              </p>
+            </section>
+
+            <section>
+              <h3>3. Carácter referencial y ausencia de asesoría financiera</h3>
+              <p>
+                Los cálculos, porcentajes, gráficos y alertas (incluidos avisos de déficit o gasto
+                hormiga) tienen fines únicamente informativos y de organización personal, y dependen de
+                las cifras que ingreses.
+              </p>
+              <p>
+                La herramienta no entrega asesoría financiera, contable, tributaria, bancaria ni legal.
+                Eres responsable de verificar tus números antes de tomar decisiones económicas.
+              </p>
+            </section>
+
+            <section>
+              <h3>4. Almacenamiento local y resguardo de tu información</h3>
+              <p>
+                Los ingresos y gastos registrados se guardan únicamente en el almacenamiento local de
+                tu navegador (<code>localStorage</code>, bajo la clave
+                <code>budget_calculator_data_v1</code>). La aplicación no realiza copias de seguridad
+                en la nube ni sincroniza información entre distintos dispositivos.
+              </p>
+              <p>
+                Borrar los datos del navegador, usar navegación privada o cambiar de equipo puede
+                eliminar tus registros de manera irreversible. Te recomendamos descargar tus resúmenes
+                en PDF cuando necesites conservar un respaldo.
+              </p>
+            </section>
+
+            <section>
+              <h3>5. Uso permitido</h3>
+              <p>
+                Debes utilizar la aplicación de forma personal y lícita, sin interferir con su código,
+                disponibilidad ni recursos asociados. Evita escribir información confidencial de
+                terceros, claves de acceso o números de tarjetas bancarias en las descripciones de
+                ingresos o gastos.
+              </p>
+            </section>
+
+            <section>
+              <h3>6. Disponibilidad, dependencias externas y limitación de responsabilidad</h3>
+              <p>
+                Budget Calculator se ofrece tal como está disponible en cada momento. Aunque el
+                cálculo y almacenamiento funcionan localmente en tu navegador, la descarga en PDF
+                depende de la carga externa de la librería <code>jsPDF</code> desde
+                <code>cdn.jsdelivr.net</code>; si no cuentas con conexión a internet o ese servicio
+                no responde, la exportación en PDF puede no ejecutarse.
+              </p>
+              <p>
+                En la medida permitida por la legislación de <strong>Chile</strong>,
+                <strong>Santiago Salcedo</strong> no responde por pérdida de datos
+                almacenados localmente en tu navegador, interrupciones de acceso ni decisiones
+                financieras adoptadas a partir de los resultados mostrados.
+              </p>
+            </section>
+
+            <section>
+              <h3>7. Propiedad intelectual</h3>
+              <p>
+                El diseño visual, la estructura y el código propio de la aplicación pertenecen a
+                <strong>Santiago Salcedo</strong>, respetando las licencias abiertas de
+                los componentes de terceros utilizados (como <code>jsPDF</code> y las fuentes
+                <em>Space Grotesk</em>, <em>Plus Jakarta Sans</em> y <em>JetBrains Mono</em>). Conservas plena titularidad sobre los datos que
+                ingresas y los archivos PDF que generes.
+              </p>
+            </section>
+
+            <section>
+              <h3>8. Modificaciones, ley aplicable y contacto</h3>
+              <p>
+                Estos términos pueden actualizarse cuando la aplicación incorpore nuevas funciones o
+                cambios técnicos. Las modificaciones rigen desde su publicación en esta página con la
+                nueva fecha de actualización.
+              </p>
+              <p>
+                Estos términos se rigen por las leyes de <strong>Chile</strong>.
+              </p>
+            </section>
+
+            <aside class="legal-notice" aria-label="Aviso sobre plantilla legal">
+              <p>
+                <strong>Aviso:</strong> Este documento es una plantilla base redactada conforme a las
+                funciones reales actuales de Budget Calculator. Completa los marcadores entre corchetes
+                y solicita la revisión de un profesional legal antes de publicar el sitio en producción.
+              </p>
+            </aside>
+          </div>
+
+          <form id="terms-form" class="terms-form" aria-labelledby="step0-heading" novalidate>
+            <div class="field checkbox-field terms-check-field" id="terms-check-field">
+              <div class="terms-check-row">
+                <input
+                  type="checkbox"
+                  id="terms-accept"
+                  name="acepta_terminos"
+                  aria-describedby="terms-accept-error"
+                  required
+                />
+                <label for="terms-accept" class="terms-check-label">
+                  <strong>He leído y acepto los Términos y Condiciones</strong>
+                  <small>Debes marcar esta casilla para acceder al inicio de la calculadora.</small>
+                </label>
+              </div>
+              <p class="field-error" id="terms-accept-error" role="alert"></p>
+            </div>
+            <div class="step-actions terms-actions">
+              <button
+                type="submit"
+                id="btn-accept-terms"
+                class="btn btn-primary btn-block"
+                aria-disabled="true"
+              >
+                Aceptar y continuar
+              </button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <section class="step-panel" data-step="1" aria-label="Inicio" hidden>
         <article class="card step-card hero-card">
           <h2 id="step1-heading" tabindex="-1">Bienvenido a Budget Calculator</h2>
           <p class="step-lead">
@@ -349,24 +505,7 @@
       <div class="container footer-inner">
         <p class="footer-copy">© 2026 Budget Calculator · Santiago Salcedo</p>
         <nav class="footer-nav" aria-label="Información legal">
-          <ul class="footer-links">
-            <li>
-              <a
-                class="footer-link"
-                href="privacy.html"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Política de Privacidad<span class="visually-hidden"> (se abre en una nueva pestaña)</span></a>
-            </li>
-            <li>
-              <a
-                class="footer-link"
-                href="terms.html"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Términos y Condiciones<span class="visually-hidden"> (se abre en una nueva pestaña)</span></a>
-            </li>
-          </ul>
+          <a class="footer-link" href="privacy.html">Política de Privacidad</a>
         </nav>
       </div>
     </footer>
